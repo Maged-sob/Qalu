@@ -1,6 +1,12 @@
-import type { PageCopy } from "@/lib/i18n";
+import type { Locale, PageCopy } from "@/lib/i18n";
 
-export function MobileNavigation({ copy }: Readonly<{ copy: PageCopy }>) {
+export function MobileNavigation({
+  locale,
+  copy
+}: Readonly<{
+  locale: Locale;
+  copy: PageCopy;
+}>) {
   return (
     <details className="mobile-navigation">
       <summary className="mobile-navigation-trigger">
@@ -20,8 +26,8 @@ export function MobileNavigation({ copy }: Readonly<{ copy: PageCopy }>) {
         </svg>
       </summary>
       <nav className="mobile-navigation-panel" aria-label={copy.mainNavigation}>
-        <a className="mobile-navigation-link" href="#community">{copy.communityNav}</a>
-        <a className="mobile-navigation-link" href="#about">{copy.aboutNav}</a>
+        <a className="mobile-navigation-link" href={`/${locale}#community`}>{copy.communityNav}</a>
+        <a className="mobile-navigation-link" href={`/${locale}#about`}>{copy.aboutNav}</a>
       </nav>
     </details>
   );

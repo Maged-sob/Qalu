@@ -34,7 +34,7 @@ export default async function LocalizedHomePage({ params }: PageProps) {
   return (
     <>
       <SiteHeader locale={locale} copy={copy} />
-      <CommunityFeed copy={copy} />
+      <CommunityFeed locale={locale} copy={copy} />
       <footer className="site-footer">
         <p>{copy.footer}</p>
         <a href="#top" className="back-to-top">{copy.backToTop}<span aria-hidden="true">↑</span></a>

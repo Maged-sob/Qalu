@@ -5,13 +5,18 @@ import { MobileNavigation } from "@/components/mobile-navigation";
 
 export function SiteHeader({
   locale,
-  copy
+  copy,
+  proverbSlug
 }: Readonly<{
   locale: Locale;
   copy: PageCopy;
+  proverbSlug?: string;
 }>) {
   const otherLocale = locale === "ar" ? "en" : "ar";
   const otherLocaleLabel = locale === "ar" ? "English" : "العربية";
+  const languageHref = proverbSlug
+    ? `/${otherLocale}/proverbs/${proverbSlug}`
+    : `/${otherLocale}`;
 
   return (
     <header className="site-header" id="top">
@@ -25,13 +30,13 @@ export function SiteHeader({
         </Link>
 
         <nav className="primary-nav" aria-label={copy.mainNavigation}>
-          <a className="nav-link active" href="#community">{copy.communityNav}</a>
-          <a className="nav-link" href="#about">{copy.aboutNav}</a>
+          <a className="nav-link active" href={`/${locale}#community`}>{copy.communityNav}</a>
+          <a className="nav-link" href={`/${locale}#about`}>{copy.aboutNav}</a>
         </nav>
 
-        <MobileNavigation copy={copy} />
+        <MobileNavigation locale={locale} copy={copy} />
 
-        <Link className="language-switch" href={`/${otherLocale}`} lang={otherLocale}>
+        <Link className="language-switch" href={languageHref} lang={otherLocale}>
           <span aria-hidden="true">◎</span>
           {otherLocaleLabel}
         </Link>
