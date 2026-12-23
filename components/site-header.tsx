@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Locale, PageCopy } from "@/lib/i18n";
 import { BrandMark } from "@/components/brand-mark";
+import { MobileNavigation } from "@/components/mobile-navigation";
 
 export function SiteHeader({
   locale,
@@ -27,6 +28,8 @@ export function SiteHeader({
           <a className="nav-link active" href="#community">{copy.communityNav}</a>
           <a className="nav-link" href="#about">{copy.aboutNav}</a>
         </nav>
+
+        <MobileNavigation copy={copy} />
 
         <Link className="language-switch" href={`/${otherLocale}`} lang={otherLocale}>
           <span aria-hidden="true">◎</span>

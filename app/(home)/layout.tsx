@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
-import "./globals.css";
+import "../globals.css";
+import "../mobile-navigation.css";
 
 export const metadata: Metadata = {
-  title: {
-    default: "Qalu — Wisdom travels further",
-    template: "%s | Qalu"
-  },
+  title: "Qalu — Wisdom travels further",
   description: "A global community for proverbs, sayings, and cultural wisdom."
 };
 
-export default function RootLayout({
+export default function HomeRootLayout({
   children
 }: Readonly<{
   children: React.ReactNode;
