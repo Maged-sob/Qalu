@@ -20,8 +20,10 @@ export default async function LocaleLayout({
     notFound();
   }
 
+  const direction = locale === "ar" ? "rtl" : "ltr";
+
   return (
-    <div className="locale-root" lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
+    <div className="locale-root" lang={locale} dir={direction} style={{ direction }}>
       {children}
     </div>
   );
